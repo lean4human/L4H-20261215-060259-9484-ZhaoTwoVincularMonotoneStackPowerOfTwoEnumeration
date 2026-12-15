@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-060259-9484-ZhaoTwoVincularMonotoneStackPowerOfTwoEnumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "72160f381bd739a4eb258c700b33a0a16afe03bb6b0271961204b231f6102894",
+      "source": {
+        "revision": "69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
+        "path": "README.md",
+        "sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, last row (A000079), and the conjecture sentence immediately below the table, printed and PDF page 21.",
+        "prior_credit": "William Zhao proposed the enumeration and reported the computational match to OEIS A000079."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1}$ be the right-greedy stack-sorting map whose stack avoids both vincular patterns $\\underline{12}3$ and $\\underline{32}1$. Let $\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})$ consist of the permutations in $\\mathfrak{S}_n$ whose output under this map avoids classical $231$. Equivalently, West’s stack-sorting map $s$ sends that output to the identity. Zhao conjectured that for every positive integer $n$,\n\n$$\\left|\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})\\right|=2^{n-1}.$$",
+          "title": "Zhao’s power-of-two enumeration for a stack avoiding two vincular patterns",
+          "value": "Formalizes the conjectured exact count for the two simultaneous stack restrictions at every positive length."
+        },
+        "zh": {
+          "statement": "记 $\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1}$ 为右贪心栈排序映射，其栈同时规避相邻模式 $\\underline{12}3$ 和 $\\underline{32}1$。记 $\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})$ 为 $\\mathfrak{S}_n$ 中经该映射后输出规避经典模式 $231$ 的排列集合。等价地，West 的栈排序映射 $s$ 将该输出排为恒等排列。Zhao 猜想，对每个正整数 $n$，\n\n$$\\left|\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})\\right|=2^{n-1}.$$",
+          "title": "Zhao 关于同时规避两种相邻模式的栈排序计数猜想",
+          "value": "将栈同时规避两个指定模式时对每个正长度的精确计数猜想形式化。"
+        }
+      }
+    }
+  }
 }
