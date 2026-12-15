@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "72160f381bd739a4eb258c700b33a0a16afe03bb6b0271961204b231f6102894",
-      "source": {
-        "revision": "69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
-        "path": "README.md",
-        "sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "Section 5, Table 4, last row (A000079), and the conjecture sentence immediately below the table, printed and PDF page 21.",
-        "prior_credit": "William Zhao proposed the enumeration and reported the computational match to OEIS A000079."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1}$ be the right-greedy stack-sorting map whose stack avoids both vincular patterns $\\underline{12}3$ and $\\underline{32}1$. Let $\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})$ consist of the permutations in $\\mathfrak{S}_n$ whose output under this map avoids classical $231$. Equivalently, West’s stack-sorting map $s$ sends that output to the identity. Zhao conjectured that for every positive integer $n$,\n\n$$\\left|\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})\\right|=2^{n-1}.$$",
@@ -35,7 +23,43 @@
           "title": "Zhao 关于同时规避两种相邻模式的栈排序计数猜想",
           "value": "将栈同时规避两个指定模式时对每个正长度的精确计数猜想形式化。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The cited convention indexes positive lengths. At n=1 the unique input sorts and the exponent is zero. At n=2 both inputs sort. At n=3 the stack restrictions and the output test can first act, and the count is four. The premise excludes n=0 and leaves the positive-length exponent equal to ordinary subtraction. The conjecture places no upper bound on n.",
+        "correspondence": {
+          "conclusion": "The cardinality of the sorting class is exactly two to the power n minus one.",
+          "correspondence": "Adding one to each zero-based rank maps Lean’s list representation bijectively to the source permutations and preserves every order test. The two branches of the stack predicate are precisely the two vincular patterns. The output filter is equivalent to sorting the output to the identity by West’s map.",
+          "definitions": "The paired stack restrictions are ascending 123 and descending 321 with the first two positions adjacent. The right-greedy map reads the input left to right and the stack top to bottom. The sorting class is the inverse image of classical 231 avoidance under that map.",
+          "hypotheses": "Every positive integer n is included. The input is a permutation of n distinct ranks and the stack starts empty.",
+          "reviewer": "site-review-4tlY_66hx0OeamBX42MUe1S4uhGoNfdWBtfrl_pTeXw",
+          "scope": "This target is the A000079 row of Table 4. Corollaries 3.18 and 3.21 concern the single descending pattern with its last two positions adjacent. For k=3, Theorem 3.9 and Lemma 3.20 give the same count for the classical single descending pattern. The two-pattern class contains the input 2314, which is excluded from both of those single-pattern classes.",
+          "source_statement": "William Zhao, arXiv:2410.17057v1, §5, printed and PDF p. 21, Table 4 last row A000079 and the conjecture sentence directly below the table. §2.1 and §3, including Lemma 3.1, supply the definitions."
+        },
+        "dependencies": "The Lean file imports Mathlib. The target uses finite permutations, lists, finite filtering and natural arithmetic. The equivalence with the two-pass sorting definition uses Zhao §3 Lemma 3.1, which credits Knuth. The cardinality conjecture remains the goal of this source registration.",
+        "domains": "For each natural n with 1 ≤ n, enumerate all Equiv.Perm (Fin n) once via Finset.univ. List.finRange n gives the increasing positions and applying the permutation gives distinct values from 0 through n−1. Adding one gives ranks 1 through n.",
+        "evidence": {
+          "audit_sha256": "e12ad5c1048c43b56c9f0c1a6de57414c8a61845e4b7b1a454bc133ca63f58d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ff67fc529f8bd829ca4b1a5f7e3a6e3c14e8103c64e7273678d54328a41b515"
+        },
+        "nonvacuity": "There is an input permutation at every positive length. The decreasing input is always counted, since its output is a decreasing prefix followed by the maximum. At n=3 the input 132 is excluded, with output 231.",
+        "preparer": "site-publication-69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
+        "reviewer": "site-review-4tlY_66hx0OeamBX42MUe1S4uhGoNfdWBtfrl_pTeXw",
+        "source_sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0",
+        "target_digest": "72160f381bd739a4eb258c700b33a0a16afe03bb6b0271961204b231f6102894"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, last row (A000079), and the conjecture sentence immediately below the table, printed and PDF page 21.",
+        "path": "README.md",
+        "prior_credit": "William Zhao proposed the enumeration and reported the computational match to OEIS A000079.",
+        "revision": "69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
+        "sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0"
+      },
+      "state": "ready",
+      "target_digest": "72160f381bd739a4eb258c700b33a0a16afe03bb6b0271961204b231f6102894"
     }
   }
 }
