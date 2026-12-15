@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With fewer than two old stack entries both length-three patterns are absent.",
+      "clause": "stack-pattern-pair",
+      "conclusion": "The push is blocked when either forbidden order type would occur.",
+      "definitions": "The two disjuncts represent the order types 123 and 321, respectively, read from the proposed top down.",
+      "dependencies": "Zhao §2.1 gives the order-isomorphism convention. The two alternatives are evaluated by natural-number comparisons.",
+      "hypotheses": "The current stack has avoided both patterns. Its elements and the pending input entry have distinct ranks.",
+      "nonvacuity": "Candidate stacks [1, 2, 3] and [3, 2, 1] trigger the ascending and descending disjuncts respectively.",
+      "quantifiers": "For each pending input entry and each candidate third stack entry.",
+      "scope_and_credit": "Zhao §5, p. 21, Table 4, A000079. The two underlines and both monotone orders were checked against the visual table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If rest is empty, no witness exists. A witness beyond its head still blocks the push.",
+      "clause": "stack-adjacency",
+      "conclusion": "The occurrence has adjacent positions one and two. The third position may immediately follow them or lie farther below.",
+      "definitions": "Prepending next places it immediately above top. The list rest contains every position strictly below top.",
+      "dependencies": "The underline convention appears in §2.1 across pp. 3–4. List.any checks the entire tail.",
+      "hypotheses": "Any newly created forbidden occurrence includes next, since the old stack already avoids both patterns. Prepending and removing a top entry preserve adjacency among the surviving old entries.",
+      "nonvacuity": "For candidate stack [1, 3, 2, 4] the witness [1, 3, 4] blocks the push even though [1, 3, 2] is nonmonotone.",
+      "quantifiers": "The candidate occurrence may use any entry below the old top as its third entry.",
+      "scope_and_credit": "The last row shows an underline under 12 and under 32, leaving 3 and 1 respectively outside the underlines.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts immediately. Empty remaining input returns the stack. The two recursions decrease the stack length and remaining input length respectively.",
+      "clause": "right-greedy-map",
+      "conclusion": "Push on the first permitted attempt. A blocked push emits the current top and retries the same input on the shorter stack. The remaining stack is emitted in top-to-bottom order once the input is exhausted.",
+      "definitions": "Stack lists run from top to bottom. The emitted prefix consists of the entries popped while processing the pending input entry.",
+      "dependencies": "Zhao §1 and §5 describe the right-greedy map. §2.1 describes the input, stack and output sequences.",
+      "hypotheses": "The public target calls the processor with an empty stack. Successful pushes and deletion of a stack top preserve avoidance.",
+      "nonvacuity": "Input 321 forces a pop before pushing 1 and gives output 213.",
+      "quantifiers": "Every next input entry is processed in order, with a fresh push test after each pop.",
+      "scope_and_credit": "The source uses one stack with both restrictions simultaneously, followed by the classical sorting criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outputs of length at most two lack a triple. A triple with gaps can be detected through the successive suffix calls.",
+      "clause": "classical-output-231",
+      "conclusion": "The Boolean predicate recognizes classical 231. The target requires it to be false for the stack output.",
+      "definitions": "The test accepts a triple precisely when the first value is less than the second and the third is less than the first.",
+      "dependencies": "Zhao §3 Lemma 3.1, credited to Knuth, identifies the permutations sorted to the identity by West’s map with Av(231).",
+      "hypotheses": "Positions satisfy i < j < k. Entries in the output are distinct because the stack operations preserve the permutation.",
+      "nonvacuity": "The output 231 is rejected and the output 213 is accepted.",
+      "quantifiers": "The outer scan ranges over first positions. The inner scan ranges over subsequent second positions and tests every later third position.",
+      "scope_and_credit": "The 231 condition applies to the paired map’s output. The frozen English statement and the Chinese statement saved at the same admin revision also give the equivalent West composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths one and two every input passes. Starting with [] makes the initial state valid for all n.",
+      "clause": "input-domain-and-filter",
+      "conclusion": "The filtered finite set consists exactly of the inputs whose output belongs to the classical 231 avoiders.",
+      "definitions": "Listing the values of an Equiv.Perm at the increasing positions of List.finRange n yields the one-line input in zero-based ranks.",
+      "dependencies": "Finset.univ enumerates the finite permutation type. Incrementing every rank preserves the strict comparisons in both the stack and output tests.",
+      "hypotheses": "Every input is a bijection on the n positions and the processor starts with [].",
+      "nonvacuity": "The decreasing input is accepted at each positive length. At n=3 input 132 is excluded.",
+      "quantifiers": "The filter ranges over all permutations of Fin n for each allowed n.",
+      "scope_and_credit": "This is Zhao’s Sort class for the simultaneously restricted stack as used in the caption and paragraph above Table 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zhao’s Sort convention uses n ≥ 1 in §3 and §5. At n=1 the count is one and the exponent is zero. The target does not assert a case at n=0.",
+      "clause": "positive-length",
+      "conclusion": "The cardinality equality applies to each positive n.",
+      "definitions": "n is the common length of the input and output permutations.",
+      "dependencies": "Positive lengths use ordinary natural subtraction for n−1. The frozen text aligns length one with OEIS index zero.",
+      "hypotheses": "Lean writes the lower bound as 1 ≤ n.",
+      "nonvacuity": "The condition includes n=1 and arbitrarily large natural lengths.",
+      "quantifiers": "Universal in n over the positive natural numbers, with no upper bound.",
+      "scope_and_credit": "The n ≥ 2 and n ≥ 3 bounds elsewhere in §4 and in Conjecture 5.2 concern other problems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three conjectural values are 1, 2 and 4. The OEIS index is n−1 starting at zero. The finite computational evidence has a smaller scope than the universal assertion.",
+      "clause": "power-of-two-cardinality",
+      "conclusion": "The two cardinalities agree exactly as in the last row of Table 4.",
+      "definitions": "The left side is the cardinality of the filtered finite set. The right side is the natural power 2 ^ (n - 1).",
+      "dependencies": "Zhao’s conjecture sentence below Table 4 supplies the status. A000079 supplies the comparison sequence.",
+      "hypotheses": "The paired restrictions and the classical output test identify the set to be counted.",
+      "nonvacuity": "An exact count of a concrete filtered set can be proved for every positive length or refuted by a single positive length.",
+      "quantifiers": "One exact cardinality equality is required for each natural n satisfying 1 ≤ n.",
+      "scope_and_credit": "Corollary 3.21 on p. 9 has the same numerical formula for the single last-adjacent 321 restriction. The paired map sends 2314 to 4132, whereas that single-pattern map gives 1342, which contains 231. Lemma 2.2 and Corollary 2.3 concern other patterns.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ff67fc529f8bd829ca4b1a5f7e3a6e3c14e8103c64e7273678d54328a41b515",
+  "repository": "lean4human/L4H-20261215-060259-9484-ZhaoTwoVincularMonotoneStackPowerOfTwoEnumeration",
+  "reviewer_operation": "site-review-4tlY_66hx0OeamBX42MUe1S4uhGoNfdWBtfrl_pTeXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A000079 row on printed and PDF p. 21 specifies the two first-adjacent patterns and the exact cardinality, and Zhao’s sentence directly below Table 4 marks these results as conjectures. The positive-length sorting-class convention comes from §3 and §5. On an avoiding stack the only possible new forbidden pattern begins at the new top and uses the old top second. Induction on pops and input entries gives the specified right-greedy output. The Boolean test scans exactly the classical 231 triples, so Lemma 3.1 identifies the accepted inputs with the two-pass sorting class. Rank translation gives a bijection from the Lean filter to the source class. The target therefore addresses the whole row at every positive length. The saved A000079 reference records the sequence match, and the fixed source states only computational results for this pair.",
+  "source_digest": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0",
+  "target_id": "proposition"
+}
