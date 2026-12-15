@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "be the right-greedy stack-sorting map whose stack avoids both vincular patterns $\\underline{12}3$ and $\\underline{32}1$.",
+      "id": "stack-pattern-pair",
+      "lean_fragment": "      if rest.any (fun third => decide\n        ((next < top ∧ top < third) ∨ (third < top ∧ top < next))) then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each forbidden pattern, the first two entries of an occurrence must be adjacent in the stack and the third can be farther down.",
+      "id": "stack-adjacency",
+      "lean_fragment": "  | top :: rest =>\n      if rest.any (fun third => decide\n        ((next < top ∧ top < third) ∨ (third < top ∧ top < next))) then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the input from left to right and the stack from top to bottom. In each forbidden pattern, the first two entries of an occurrence must be adjacent in the stack and the third can be farther down. Push the next input entry whenever the resulting stack avoids both patterns. Otherwise pop its top to the output and retry the same entry. When the input is exhausted, pop the rest of the stack to the output.",
+      "id": "right-greedy-map",
+      "lean_fragment": "def zhaoTableFourPush (next : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [next])\n  | top :: rest =>\n      if rest.any (fun third => decide\n        ((next < top ∧ top < third) ∨ (third < top ∧ top < next))) then\n        let (popped, stack) := zhaoTableFourPush next rest\n        (top :: popped, stack)\n      else\n        ([], next :: top :: rest)\n\n/-- Process the input from left to right. The stack is written top to bottom,\nso when input is exhausted it is appended directly to the output. -/\ndef zhaoTableFourStackSort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | next :: input, stack =>\n      let (popped, newStack) := zhaoTableFourPush next stack\n      popped ++ zhaoTableFourStackSort input newStack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical $231$ occurrence is a triple at indices $i<j<k$ with $w_k<w_i<w_j$.",
+      "id": "classical-output-231",
+      "lean_fragment": "def zhaoTableFourContains231After (first : ℕ) : List ℕ → Bool\n  | [] => false\n  | second :: rest =>\n      (decide (first < second) && rest.any (fun third => decide (third < first))) ||\n        zhaoTableFourContains231After first rest\n\n/-- Test for a classical 231 occurrence using all ordered triples of positions. -/\ndef zhaoTableFourContains231 : List ℕ → Bool\n  | [] => false\n  | first :: rest =>\n      zhaoTableFourContains231After first rest || zhaoTableFourContains231 rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})$ consist of the permutations in $\\mathfrak{S}_n$ whose output under this map avoids classical $231$.",
+      "id": "input-domain-and-filter",
+      "lean_fragment": "    (Finset.univ.filter (fun τ : Equiv.Perm (Fin n) =>\n      let input := (List.finRange n).map (fun i => (τ i).val)\n      zhaoTableFourContains231 (zhaoTableFourStackSort input []) = false)).card = 2 ^ (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zhao conjectured that for every positive integer $n$,",
+      "id": "positive-length",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})\\right|=2^{n-1}.$$",
+      "id": "power-of-two-cardinality",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (Finset.univ.filter (fun τ : Equiv.Perm (Fin n) =>\n      let input := (List.finRange n).map (fun i => (τ i).val)\n      zhaoTableFourContains231 (zhaoTableFourStackSort input []) = false)).card = 2 ^ (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses adjacency in both forbidden stack patterns, implements the right-greedy rule, and counts the inputs whose output avoids classical 231.",
+      "credit": "William Zhao proposed the enumeration and reported its computational match to OEIS A000079 in the last row of Table 4 of the 2024 preprint.",
+      "motivation": "The sorting class records which inputs become sortable by West’s stack after one pass through a stack subject to both vincular restrictions. The conjecture asks for its exact size at every positive length.",
+      "statement": "Let $\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1}$ be the right-greedy stack-sorting map whose stack avoids both vincular patterns $\\underline{12}3$ and $\\underline{32}1$. Let $\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})$ consist of the permutations in $\\mathfrak{S}_n$ whose output under this map avoids classical $231$. Equivalently, West’s stack-sorting map $s$ sends that output to the identity. Zhao conjectured that for every positive integer $n$,\n\n$$\\left|\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})\\right|=2^{n-1}.$$",
+      "title": "Zhao’s power-of-two enumeration for a stack avoiding two vincular patterns"
+    },
+    "zh": {
+      "contribution": "形式化表达两种禁用栈模式的相邻要求，实现右贪心规则，并计数输出规避经典 231 的输入排列。",
+      "credit": "William Zhao 在 2024 年预印本表 4 的末行提出计数猜想，并报告计算结果与 OEIS A000079 相符。",
+      "motivation": "排序集合记录哪些输入经同时施加两种相邻限制的栈处理后，还能由 West 的栈排序映射排到恒等排列。猜想询问这个集合在每个正长度下的精确大小。",
+      "statement": "记 $\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1}$ 为右贪心栈排序映射，其栈同时规避相邻模式 $\\underline{12}3$ 和 $\\underline{32}1$。记 $\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})$ 为 $\\mathfrak{S}_n$ 中经该映射后输出规避经典模式 $231$ 的排列集合。等价地，West 的栈排序映射 $s$ 将该输出排为恒等排列。Zhao 猜想，对每个正整数 $n$，\n\n$$\\left|\\mathrm{Sort}_n(\\mathrm{SC}_{\\underline{12}3,\\,\\underline{32}1})\\right|=2^{n-1}.$$",
+      "title": "Zhao 关于同时规避两种相邻模式的栈排序计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-060259-9484-ZhaoTwoVincularMonotoneStackPowerOfTwoEnumeration",
+  "review_scope": {
+    "boundary_cases": "The cited convention indexes positive lengths. At n=1 the unique input sorts and the exponent is zero. At n=2 both inputs sort. At n=3 the stack restrictions and the output test can first act, and the count is four. The premise excludes n=0 and leaves the positive-length exponent equal to ordinary subtraction. The conjecture places no upper bound on n.",
+    "correspondence": {
+      "conclusion": "The cardinality of the sorting class is exactly two to the power n minus one.",
+      "correspondence": "Adding one to each zero-based rank maps Lean’s list representation bijectively to the source permutations and preserves every order test. The two branches of the stack predicate are precisely the two vincular patterns. The output filter is equivalent to sorting the output to the identity by West’s map.",
+      "definitions": "The paired stack restrictions are ascending 123 and descending 321 with the first two positions adjacent. The right-greedy map reads the input left to right and the stack top to bottom. The sorting class is the inverse image of classical 231 avoidance under that map.",
+      "hypotheses": "Every positive integer n is included. The input is a permutation of n distinct ranks and the stack starts empty.",
+      "reviewer": "site-review-4tlY_66hx0OeamBX42MUe1S4uhGoNfdWBtfrl_pTeXw",
+      "scope": "This target is the A000079 row of Table 4. Corollaries 3.18 and 3.21 concern the single descending pattern with its last two positions adjacent. For k=3, Theorem 3.9 and Lemma 3.20 give the same count for the classical single descending pattern. The two-pattern class contains the input 2314, which is excluded from both of those single-pattern classes.",
+      "source_statement": "William Zhao, arXiv:2410.17057v1, §5, printed and PDF p. 21, Table 4 last row A000079 and the conjecture sentence directly below the table. §2.1 and §3, including Lemma 3.1, supply the definitions."
+    },
+    "dependencies": "The Lean file imports Mathlib. The target uses finite permutations, lists, finite filtering and natural arithmetic. The equivalence with the two-pass sorting definition uses Zhao §3 Lemma 3.1, which credits Knuth. The cardinality conjecture remains the goal of this source registration.",
+    "domains": "For each natural n with 1 ≤ n, enumerate all Equiv.Perm (Fin n) once via Finset.univ. List.finRange n gives the increasing positions and applying the permutation gives distinct values from 0 through n−1. Adding one gives ranks 1 through n.",
+    "nonvacuity": "There is an input permutation at every positive length. The decreasing input is always counted, since its output is a decreasing prefix followed by the maximum. At n=3 the input 132 is excluded, with output 231.",
+    "preparer": "site-publication-69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
+    "reviewer": "site-review-4tlY_66hx0OeamBX42MUe1S4uhGoNfdWBtfrl_pTeXw",
+    "source_sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0",
+    "target_digest": "72160f381bd739a4eb258c700b33a0a16afe03bb6b0271961204b231f6102894"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "Section 5, Table 4, last row (A000079), and the conjecture sentence immediately below the table, printed and PDF page 21.",
+    "path": "README.md",
+    "prior_credit": "William Zhao proposed the enumeration and reported the computational match to OEIS A000079.",
+    "revision": "69ca9b43ba9649daf2a821a01ffd734a864bc0ad",
+    "sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0"
+  },
+  "source_digest": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0",
+  "sources": {
+    "README.md": {
+      "sha256": "60aa5bcaab9dcc462cd7801a91dbc6fa0dab604f6cf391b86b3bff952ba8ebb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- On a stack already avoiding both patterns, a new occurrence must start at\nthe proposed top and use the old top as its adjacent second entry. The third\nentry can be anywhere below. Pop and retry the same input until it can enter. -/\ndef zhaoTableFourPush (next : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [next])\n  | top :: rest =>\n      if rest.any (fun third => decide\n        ((next < top ∧ top < third) ∨ (third < top ∧ top < next))) then\n        let (popped, stack) := zhaoTableFourPush next rest\n        (top :: popped, stack)\n      else\n        ([], next :: top :: rest)\n\n/-- Process the input from left to right. The stack is written top to bottom,\nso when input is exhausted it is appended directly to the output. -/\ndef zhaoTableFourStackSort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | next :: input, stack =>\n      let (popped, newStack) := zhaoTableFourPush next stack\n      popped ++ zhaoTableFourStackSort input newStack\n\ndef zhaoTableFourContains231After (first : ℕ) : List ℕ → Bool\n  | [] => false\n  | second :: rest =>\n      (decide (first < second) && rest.any (fun third => decide (third < first))) ||\n        zhaoTableFourContains231After first rest\n\n/-- Test for a classical 231 occurrence using all ordered triples of positions. -/\ndef zhaoTableFourContains231 : List ℕ → Bool\n  | [] => false\n  | first :: rest =>\n      zhaoTableFourContains231After first rest || zhaoTableFourContains231 rest\n\n/-- Zhao, Section 5, Table 4, last row. Both vincular patterns require adjacency\nin their first two positions. The output must avoid classical 231. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (Finset.univ.filter (fun τ : Equiv.Perm (Fin n) =>\n      let input := (List.finRange n).map (fun i => (τ i).val)\n      zhaoTableFourContains231 (zhaoTableFourStackSort input []) = false)).card = 2 ^ (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "72160f381bd739a4eb258c700b33a0a16afe03bb6b0271961204b231f6102894"
+  },
+  "target_id": "proposition"
+}
